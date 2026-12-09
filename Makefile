@@ -91,7 +91,8 @@ LD = $(TOOLPREFIX)ld
 OBJCOPY = $(TOOLPREFIX)objcopy
 OBJDUMP = $(TOOLPREFIX)objdump
 
-CFLAGS = -Wall -Werror -O -fno-omit-frame-pointer -ggdb
+CFLAGS = -Wall -Werror -O -fno-omit-frame-pointer -ggdb -std=gnu17 -Wno-infinite-recursion -march=rv64gc -mabi=lp64d
+ASFLAGS = -march=rv64gc -mabi=lp64d -fno-pie -no-pie -mcmodel=medany -mno-relax
 
 ifdef LAB
 LABUPPER = $(shell echo $(LAB) | tr a-z A-Z)
@@ -193,6 +194,11 @@ UPROGS=\
 	$U/_grind\
 	$U/_wc\
 	$U/_zombie\
+	$U/_pingpong\
+	$U/_primes\
+	$U/_sleep\
+	$U/_find\
+	$U/_xargs\
 
 
 
